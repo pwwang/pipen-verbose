@@ -1,6 +1,9 @@
-# pipen-verbose
+<div align="center">
+    <img src="./logo.png" width="220px" alt="pipen-verbose logo">
 
-Add verbosal information in logs for [pipen][1].
+   <p style="font-weight:bold;">Add verbosal information in logs for <a href="https://github.com/pwwang/pipen">pipen</a></p>
+
+</div>
 
 ## Additional information
 
@@ -92,5 +95,3 @@ Pipen().run(Process)
 [09/12/21 22:57:04] I verbose Process: Time elapsed: 00:00:02.043s
 [09/12/21 22:57:04] I main
 ```
-
-[1]: https://github.com/pwwang/pipen
