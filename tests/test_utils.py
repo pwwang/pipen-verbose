@@ -9,6 +9,7 @@ from pipen_verbose import (
     _is_mounted_path,
     _format_value,
     _log_values,
+    _mask_sensitive_value,
     _pretty_format,
 )
 
@@ -159,6 +160,70 @@ def test_format_atomic_value(value, expected):
 )
 def test_format_value(value, key, key_len, expected):
     assert _format_value(value, key, key_len, 0) == expected
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "api_key",
+        "ACCESS-TOKEN",
+        "envs.secret",
+        "private_key",
+        "SSH_PRIVATE_KEY",
+        "passphrase",
+        "PASSWD",
+        "credentials",
+        "KAGGLE_KEY",
+        "client_secret",
+        "GITHUB_TOKEN",
+        "auth_token",
+    ],
+)
+def test_format_value_masks_sensitive_values(key):
+    assert _format_value("do-not-log", key, len(key), 0) == [
+        f"{key}: ********"
+    ]
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "TOKENIZERS_PARALLELISM",
+        "envs.TOKENIZERS_PARALLELISM",
+        "tokenizer_path",
+        "tokenizer_config",
+        "total_tokens",
+    ],
+)
+def test_format_value_keeps_benign_values(key):
+    assert _format_value("false", key, len(key), 0) == [f"{key}: false"]
+
+
+def test_format_value_masks_nested_sensitive_values():
+    value = {"api_key": "do-not-log", "name": "ok"}
+    assert _format_value(value, "config", 6, 0) == [
+        "config: {'api_key': '********', 'name': 'ok'}"
+    ]
+
+
+def test_mask_sensitive_value_only_masks_strings():
+    # a container under a sensitive key is not masked wholesale
+    assert _mask_sensitive_value({"a": 1}, "api_key") == {"a": 1}
+    assert _mask_sensitive_value({"api_key": {"a": 1}}, "") == {
+        "api_key": {"a": 1}
+    }
+    # string leaves under sensitive keys are still masked
+    assert _mask_sensitive_value({"api_key": "s", "n": 1}, "") == {
+        "api_key": "********",
+        "n": 1,
+    }
+    # non-string leaves under a sensitive key are kept
+    assert _mask_sensitive_value(123, "api_key") == 123
+    # strings inside a container under a sensitive key are still masked
+    assert _mask_sensitive_value(["s1", {"x": "s2"}], "api_key") == [
+        "********",
+        {"x": "s2"},
+    ]
 
 
 def test_log_values(capsys):

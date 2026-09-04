@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numbers
+import re
 from typing import TYPE_CHECKING, Any, Callable, List, Mapping, TypeVar
 from pathlib import Path
 from functools import singledispatch, partial
@@ -21,6 +22,32 @@ __version__ = "1.1.4"
 
 logger = get_logger("verbose", "info")
 T = TypeVar("T", list, tuple, set)
+_MASKED_VALUE = "********"
+# words indicating a secret; matched against whole words of a key, so "token"
+# masks GITHUB_TOKEN but not total_tokens or TOKENIZERS_PARALLELISM
+_SENSITIVE_WORDS = frozenset(
+    (
+        "password",
+        "passwords",
+        "passphrase",
+        "passwd",
+        "secret",
+        "secrets",
+        "token",
+        "credential",
+        "credentials",
+    )
+)
+
+
+def _is_sensitive_key(key: str) -> bool:
+    """Whether the key has a word indicating a secret value.
+
+    A bare "key" is only sensitive when qualified (e.g. api_key, KAGGLE_KEY);
+    a key literally named "key" usually holds generic data.
+    """
+    words = re.split(r"[^a-z0-9]+", key.lower())
+    return "key" in words[1:] or not _SENSITIVE_WORDS.isdisjoint(words)
 
 VERBOSAL_CONFIGS = {
     # name: getter
@@ -341,8 +368,28 @@ def _(value: dict) -> dict:
     return {k: _format_atomic_value(v) for k, v in value.items()}
 
 
+def _mask_sensitive_value(value: Any, key: str = "") -> Any:
+    """Mask a string value whose key indicates that it may contain a secret."""
+    sensitive = _is_sensitive_key(key)
+    if sensitive and isinstance(value, str):
+        return _MASKED_VALUE
+
+    if isinstance(value, dict):
+        return {k: _mask_sensitive_value(v, str(k)) for k, v in value.items()}
+
+    if isinstance(value, (list, tuple, set)):
+        return value.__class__(
+            _mask_sensitive_value(v, key if sensitive else "") for v in value
+        )
+
+    return value
+
+
 def _format_value(value, key: str, key_len: int, procname_len: int) -> List[str]:
     """Format the value to a string or a list of strings to be logged
+
+    String values whose key contains a secret-like word (see `_is_sensitive_key`)
+    are replaced with ``********``.
 
     Args:
         value: The value to be formatted
@@ -352,7 +399,7 @@ def _format_value(value, key: str, key_len: int, procname_len: int) -> List[str]
     Returns:
         The formatted value, which is a list of strings
     """
-    value = _format_atomic_value(value)
+    value = _mask_sensitive_value(_format_atomic_value(value), key)
     out = []
     if not isinstance(value, str):
         value = _pretty_format(
@@ -414,6 +461,13 @@ class PipenVerbose:
             data_to_show = proc.input.data.map(_shorten_value)
         else:  # pragma: no cover
             data_to_show = proc.input.data.applymap(_shorten_value)
+
+        # mask the columns whose names indicate they may contain secrets
+        sensitive_cols = [
+            col for col in data_to_show.columns if _is_sensitive_key(str(col))
+        ]
+        if sensitive_cols:  # pragma: no cover
+            data_to_show[sensitive_cols] = _MASKED_VALUE
 
         _log_values(
             {"indata": data_to_show.to_string(show_dimensions=True, index=False)},
