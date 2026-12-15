@@ -26,6 +26,7 @@ path = "pipen_verbose.py"
 
 [dependency-groups]
 dev = [
+	"hypothesis>=6.141.1",
 	"pytest>=8,<9",
 	"pytest-cov>=6,<7",
 ]
