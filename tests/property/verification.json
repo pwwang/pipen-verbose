@@ -1,0 +1,101 @@
+{
+ "repo": "pipen-verbose",
+ "suite": {
+  "rc": 0,
+  "wall_s": 0.62,
+  "tail": "...........                                                              [100%]\n============================= slowest 5 durations ==============================\n0.04s call     tests/property/test_hooks.py::test_error_log_escapes_markup\n0.03s call     tests/property/test_hooks.py::test_failed_job_lookup_uses_job_index\n0.03s call     tests/property/test_formatting.py::test_pretty_format_respects_width_and_alignment\n0.03s call     tests/property/test_hooks.py::test_proc_start_handles_process_without_jobs\n0.03s call     tests/property/test_hooks.py::test_failed_job_error_logs_include_limit\n11 passed in 0.42s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_hooks.py::test_plugin_hooks_are_async_coroutines",
+   "pre_fix_commit": "c430cbe3c1996a60ee912e0ac1259faf6af4c192",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_hooks.py::test_plugin_hooks_are_async_coroutines\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.27s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_job_init_logs_input_output_only_for_first_job",
+   "pre_fix_commit": "1d1975cdfd36bc8719f9106c5065abcebc929b6c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_single_job_proc_logs_input_output",
+   "pre_fix_commit": "02d1ff11f7a7c61243d6bd5016644290619497d4",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_proc_start_handles_process_without_jobs",
+   "pre_fix_commit": "5a0287d07558984a7d3feb1107ec0986e10ecf60",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_failed_job_lookup_uses_job_index",
+   "pre_fix_commit": "cb93c65f45cd76547f3e03f52173f1200b56a05b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_hooks.py::test_failed_job_lookup_uses_job_index - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.93s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_error_log_escapes_markup",
+   "pre_fix_commit": "c4f73d9bfecfdf351868d4e6bc5f41dc4d0338ef",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_failed_job_error_logs_include_limit",
+   "pre_fix_commit": "5bcd903f9ee346150bb753046ba810f0daf41a29",
+   "outcome": "failed_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_proc_done_without_failed_jobs_returns_cleanly",
+   "pre_fix_commit": "783c7642a3bfb49603dc4532586428e75bb5a799",
+   "outcome": "failed_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_input_data_with_percent_logs_safely",
+   "pre_fix_commit": "14c00547606f212cdb6b7338fe1b3aa5c76fc595",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s"
+  },
+  {
+   "nodeid": "tests/property/test_hooks.py::test_plugin_declares_single_instantiation",
+   "pre_fix_commit": "ca647f5371f69572039ee765e317395f4753c980",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_hooks.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_formatting.py::test_pretty_format_respects_width_and_alignment",
+   "pre_fix_commit": "921734eafdd26869a29475ca6654724e2163025d",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_formatting.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  }
+ ],
+ "errors": []
+}
